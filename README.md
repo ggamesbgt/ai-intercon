@@ -23,7 +23,7 @@ Simulasi antrian harian, bawaan 100 truk bernomor `T001` sampai `T100`, melewati
 
 ## Ringkasan manajemen
 
-Membandingkan empat skenario pada 100, 150, dan 200 truk per hari: kondisi sekarang, tambah satu tim yard, atur jadwal, dan keduanya. Kolom biaya kosong dan diisi pengguna; isiannya hanya tersimpan di browser masing-masing.
+Membandingkan empat skenario pada 50, 75, 100, 150, dan 200 truk per hari: kondisi sekarang, tambah satu tim yard, atur jadwal, dan keduanya. Kolom biaya kosong dan diisi pengguna; isiannya hanya tersimpan di browser masing-masing.
 
 ## Mode
 
