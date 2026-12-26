@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Kantor agent AI depo</title>
-<meta name="claude:search" content="Kantor virtual pixel art isometrik sebuah depo peti kemas kosong dengan dua tampilan. Satu kasus menjalankan alur impor, ekspor, atau reposition dengan sembilan agent AI (robot) dan keputusan HUMAN. Hari sibuk menyimulasikan antrian sekitar 100 truk per hari, menunjukkan titik macet, dan memberi advice yang diputuskan HUMAN. Queue simulator, container depot, multi-agent pixel office.">
+<meta name="claude:search" content="Kantor virtual pixel art isometrik sebuah depo peti kemas kosong dengan tiga tampilan. Satu kasus menjalankan alur impor, ekspor, atau reposition dengan sembilan agent AI (robot) dan keputusan HUMAN. Hari sibuk menyimulasikan antrian sekitar 100 truk per hari, menunjukkan titik macet, dan memberi advice yang diputuskan HUMAN. Ringkasan manajemen membandingkan skenario investasi. Queue simulator, container depot, multi-agent pixel office.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
@@ -39,7 +39,7 @@ input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:2px sol
 </style>
 <section class="world">
 <div class="bar"><div class="in"><h1>Kantor agent AI depo</h1>
-<div class="row"><span class="seg" id="views" role="group" aria-label="Tampilan"><button data-v="case">Satu kasus</button><button data-v="busy">Hari sibuk</button></span><span class="row vc"><span class="seg" id="flows" role="group" aria-label="Alur"></span>
+<div class="row"><span class="seg" id="views" role="group" aria-label="Tampilan"><button data-v="case">Satu kasus</button><button data-v="busy">Hari sibuk</button><button data-v="mgmt">Ringkasan manajemen</button></span><span class="row vc"><span class="seg" id="flows" role="group" aria-label="Alur"></span>
 <span class="seg" id="modes" hidden role="group" aria-label="Mode"><button data-m="ai">AI Claude</button><button data-m="sim">Simulasi</button></span>
 <button id="go">Mulai</button><button id="stop" hidden>Jeda</button></span></div></div></div>
 <div class="ctl vb"><output id="bclk">08.00</output><button id="bgo">Mulai hari</button><button id="bzero">Reset</button><span class="seg" id="bspd" role="group" aria-label="Kecepatan"></span></div>
@@ -130,6 +130,27 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 12px
 <section class="band vb"><div class="in"><h2>Daftar truk</h2><label style="display:block;max-width:320px;font-size:15px;font-weight:500;margin-bottom:12px">Cari nomor truk atau nopol<input id="bfind" autocomplete="off" placeholder="Contoh: T025"></label>
 <div class="scroll" style="max-height:440px;overflow:auto"><table><thead><tr><th>Nomor</th><th>Nopol</th><th>Jenis</th><th>Posisi</th><th>Di depo</th></tr></thead><tbody id="blist"></tbody></table></div><p class="hint" id="bnone"></p><p class="hint">Tanpa pencarian, daftar menampilkan truk yang sedang di depo. Nopol adalah data contoh.</p></div></section>
 <section class="band foot vb"><div class="in"><p>Semua angka pada simulasi ini adalah contoh: durasi layanan (gate 2 menit, inspeksi 10, pencucian 8, dokumen 6, bongkar atau muat 12), jam buka 08.00–16.00, pola kedatangan, jumlah petugas, target 40 menit, dan 25% peti kemas impor rusak. Tim yard berarti satu surveyor yard dan satu operator. Pemeriksaan awal dokumen diasumsikan mempercepat layanan 40%. Penundaan yang dirasakan customer akibat jadwal ulang tidak ikut dihitung.</p></div></section>
+
+<style>
+body.mgmt .vc,body:not(.mgmt) .vm{display:none!important}
+.mh{background:#16202b;color:#fff;padding-top:28px;padding-bottom:36px}.mh h2{font-size:clamp(32px,4.6vw,50px);max-width:30ch;margin:18px 0 12px}.mh p{font-size:18px;max-width:62ch;margin:0}
+#mkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}#mkey div{border-top:4px solid var(--hu);padding-top:10px}#mkey span,#mkey small{display:block;font-size:15px;color:#cfd8df}#mkey b{display:block;font:700 clamp(28px,4vw,44px)/1.15 "Pixelify Sans","Courier New",monospace}
+#mch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,44px)}#mch h3{margin-bottom:10px}
+.mb{padding:5px 0}.nm{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.35}.nm b{white-space:nowrap}.tr{position:relative;height:16px;margin-top:3px}.tr i{display:block;height:100%;min-width:3px;background:#2a78d6;border-radius:0 4px 4px 0}.tr i.dim{background:light-dark(#9db3c8,#51677c)}.tr u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.mt td{font-variant-numeric:tabular-nums}.mt .rec th,.mt .rec td{font-weight:700;background:color-mix(in srgb,#2a78d6 14%,var(--bg))}.mt th:first-child{padding-left:8px}
+#mfm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-items:end}#mfm label{font-size:15px;font-weight:500;display:block}
+#mdec{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}#mdec li{border-top:4px solid #16202b;padding-top:10px}#mdec b{display:block;margin-bottom:4px}.md{background:var(--hu);color:#16202b}
+@media(max-width:760px){#mch,#mdec{grid-template-columns:minmax(0,1fr)}#mkey{gap:12px}}
+@media(max-width:600px){.mt thead{display:none}.mt tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.mt th,.mt td{display:flex;justify-content:space-between;border:0;padding:3px 8px;text-align:right}.mt th{font-weight:700}.mt td::before{content:attr(data-l);color:var(--soft);font-weight:400}#mkey{grid-template-columns:minmax(0,1fr)}#mfm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band vm mh"><div class="in"><span class="seg" id="mvol" role="group" aria-label="Volume truk per hari"></span><h2 id="mhead"></h2><p id="mlead"></p><p id="mload" role="status"></p><div id="mkey"></div></div></section>
+<div id="mbody" class="vm">
+<section class="band"><div class="in"><h2>Rata-rata waktu truk di depo</h2><div id="mch"></div><p class="hint">Garis tegak menandai 45 menit, batas yang dipakai untuk menghitung kapasitas. Batang biru adalah pilihan yang disarankan.</p></div></section>
+<section class="band"><div class="in"><h2 id="mtv"></h2><table class="mt"><thead><tr><th>Skenario</th><th>Waktu di depo</th><th>Selesai ≤40 mnt</th><th>Antrian terpanjang</th><th>Lewat jam tutup</th><th>Kapasitas per hari</th></tr></thead><tbody id="mtb"></tbody></table></div></section>
+<section class="band"><div class="in two"><div><h2>Nilai rupiah</h2><form id="mfm"></form></div><div><h2>Biaya dan manfaat per bulan</h2><table class="mt"><thead><tr><th>Skenario</th><th>Biaya</th><th>Manfaat</th><th>Selisih</th></tr></thead><tbody id="mrp"></tbody></table><p class="hint" id="mmis"></p></div></div></section>
+<section class="band md"><div class="in"><h2>Keputusan yang diminta</h2><ul id="mdec"></ul></div></section>
+<section class="band foot"><div class="in"><p>Setiap angka adalah rata-rata 20 hari simulasi dengan data contoh, bukan data lapangan. Pola kedatangan, durasi layanan, jam buka, dan jumlah petugas adalah contoh. Skenario jadwal mengandaikan semua truk datang merata dan patuh jadwal, jadi hasil nyatanya bisa lebih rendah. Kapasitas adalah jumlah truk terbanyak dengan rata-rata paling lama 45 menit.</p></div></section>
+</div>
 
 <script>
 {
@@ -334,12 +355,17 @@ function advise(s){const b=toEnd(copy(s)),bs=stat(b),w=b.sw.map((x,k)=>x-s.sw[k]
  let from=-1,lo=9;for(let k=0;k<6;k++){if(k===to||need(k)>1||s.cap[k]<=need(to))continue;const u=(b.bz[k]-s.bz[k])/s.cap[k]/Math.max(1,bs.end-s.t);if(u<lo){lo=u;from=k}}if(from>=0)C.push({k:'mv',from,to});
  if(!s.wash)C.push({k:'wash'});if(s.t<OPEN-180&&shiftList(s).length>1)C.push({k:'sh'});
  const o=C.map(a=>{const x=copy(s);act(x,a);return{a,n:name(s,a),st:stat(toEnd(x))}}).filter(x=>bs.tat-x.st.tat>=1.5).sort((x,y)=>x.st.tat-y.st.tat).slice(0,3);return{to,base:bs,o}}
+/* ---------- Ringkasan manajemen: skenario investasi ---------- */
+const SCN=[['Kondisi sekarang',c=>c],['Tambah satu tim yard',c=>({...c,cap:c.cap.map((v,k)=>k===4?v+1:v)})],['Atur jadwal lewat reservasi',c=>({...c,pat:'rata'})],['Tim yard dan atur jadwal',c=>({...c,pat:'rata',cap:c.cap.map((v,k)=>k===4?v+1:v)})]];
+const VOL=[100,150,200],DAYS=20,LIM=45;
+function avgDay(c,days=DAYS){const o={tat:0,ok:0,ot:0,mq:0,end:0,w:0,sw:STN.map(()=>0)};for(let i=0;i<days;i++){const s=toEnd(mkDay({...c,seed:100+i})),x=stat(s);o.tat+=x.tat/days;o.ok+=x.ok/days;o.ot+=Math.max(0,x.end-OPEN)/60/days;o.mq+=x.mq/days;o.end+=x.end/days;o.w+=s.tr.reduce((a,t)=>a+t.w,0)/60/days;s.sw.forEach((v,k)=>o.sw[k]+=v/60/days)}return o}
+function capDay(c){let lo=0,hi=30;while(lo<hi){const m=(lo+hi+1)>>1;if(avgDay({...c,n:m*10},8).tat<=LIM)lo=m;else hi=m-1}return lo*10}
 
 const TK=el('span','','tag');$('stage').append(TK);
 function tags(){{const[a,b]=P(E.truck.x+6.2,23.4,3);TK.textContent=S.c.np||'Truk';TK.style.left=a/W*100+'%';TK.style.top=b/H*100+'%';TK.hidden=a<10||a>W-10||b>H}const now=S.ph==='ai'||S.ph==='human'?cur():null,h=pend();
  for(const i in AG){const id=(S.ph==='idle'||S.ph==='end')&&Object.keys(AG)[(T/45|0)%9]===i;put(TG['a'+i],E.ag[i],AG[i].n,now&&now.ag===i&&S.ph==='ai',say,id?IDLE[i]:'')};for(const i in HU)put(TG['h'+i],E.hu[i],'HUMAN',h&&h.w===i,HU[i].n)}
 function put(b,e,t,on,s,idl){const[x,y]=P(e.x,e.y,0),k=t+on+(on?s:'')+(idl||'');b.style.left=x/W*100+'%';b.style.top=(y-29)/H*100+'%';if(b._k===k)return;b._k=k;b.replaceChildren(t);if(on&&s||idl)b.append(el('i',idl||s));b.style.zIndex=idl?3:'';b.classList.toggle('on',!!on)}
-function frame(t){requestAnimationFrame(frame);if(t-last<80)return;const dt=Math.min(.2,(t-last)/1000);last=t;T++;if(view==='busy'){bstep(dt);bdraw(dt)}else{step(dt);draw()}}
+function frame(t){requestAnimationFrame(frame);if(t-last<80)return;const dt=Math.min(.2,(t-last)/1000);last=t;T++;if(view==='busy'){bstep(dt);bdraw(dt)}else if(view==='case'){step(dt);draw()}}
 function look(){const v=$('view');if(v.scrollWidth<=v.clientWidth)return;const s=cur();if(!s||S.ph==='idle')return;const h=pend(),p=h?hpos(h.w):apos(s.ag);v.scrollTo({left:P(...p)[0]/W*v.scrollWidth-v.clientWidth/2,behavior:'smooth'})}
 
 /* ---------- Antarmuka ---------- */
@@ -394,6 +420,30 @@ $('go').onclick=()=>{if(mode==='ai'&&!sample){msg(ready?'Claude tidak tersedia d
  if(S.ph==='end'||S.ph==='human'){S=fresh(S.f,S.c);place(1)}if(S.ph==='idle')log('Sistem',`Alur ${FL[S.f][0].toLowerCase()} dimulai untuk ${S.c.no}.`);run()};
 $('stop').onclick=()=>ctl?.abort();
 $('form').onsubmit=e=>e.preventDefault();$('form').oninput=()=>{for(const k in F){const e=$(k);S.c[k]=e.type==='checkbox'?e.checked:e.value}$('iso').textContent=iso(S.c.no).m;save()};
+/* tampilan ringkasan manajemen */
+let M={v:100,c:{}},MR=null,mrun=0;const MK='kantor-agent-manajemen-1',msave=()=>{try{localStorage.setItem(MK,JSON.stringify(M))}catch{}},f0=x=>Math.round(x).toLocaleString('id-ID');
+const MF=[['tim','Biaya satu tim yard per hari (Rp)'],['jad','Biaya mengelola jadwal per bulan (Rp)'],['ot','Biaya lembur depo per jam (Rp)'],['tr','Margin per truk tambahan (Rp)'],['ex','Permintaan truk tambahan per hari'],['hr','Hari operasi per bulan']];
+async function mcalc(){const key=JSON.stringify([B.cfg.cap,B.cfg.mix,B.cfg.pat,B.cfg.idle]);if(MR&&MR.key===key){mui();return}const id=++mrun,R={key,d:[]};$('mload').hidden=false;$('mbody').hidden=true;$('mhead').textContent='Menghitung skenario';$('mlead').textContent='';$('mkey').replaceChildren();
+ for(let i=0;i<4;i++){const c=SCN[i][1](B.cfg),o={};for(const v of VOL){$('mload').textContent=`Menghitung ${SCN[i][0].toLowerCase()}, ${v} truk (${i*3+VOL.indexOf(v)+1} dari 12)`;await new Promise(r=>setTimeout(r,15));if(id!==mrun)return;o[v]=avgDay({...c,n:v})}o.cap=capDay(c);R.d.push(o)}
+ MR=R;$('mload').hidden=true;$('mbody').hidden=false;mui()}
+function pickS(v){const t=i=>MR.d[i][v].tat;if(t(0)<=LIM)return 0;for(const i of[2,1,3])if(t(i)<=LIM)return i;return[1,2,3].reduce((a,b)=>t(b)<t(a)?b:a)}
+function mui(){if(!MR)return;const v=M.v,k=pickS(v),a=MR.d[0][v],b=MR.d[k][v],w=a.sw.indexOf(Math.max(...a.sw)),ok=b.tat<=LIM;
+ for(const x of $('mvol').children)x.setAttribute('aria-pressed',+x.dataset.n===v);
+ $('mhead').textContent=k===0?`Pada ${v} truk per hari, susunan petugas sekarang masih cukup`:k===2?'Atur jadwal kedatangan lebih dulu, sebelum menambah orang':k===1?'Tambah satu tim yard untuk mengurai antrian':ok?'Tambah tim yard dan atur jadwal secara bersamaan':'Tim yard dan jadwal saja belum cukup';
+ $('mlead').textContent=k===0?`Rata-rata truk berada di depo ${f0(a.tat)} menit.`:`Pada ${v} truk per hari, rata-rata waktu di depo turun dari ${f0(a.tat)} menjadi ${f0(b.tat)} menit${k===2?' tanpa tambahan petugas lapangan':''}. Titik macetnya ada di ${STN[w].n.toLowerCase()}. Ini hasil simulasi, belum dikalibrasi dengan data lapangan.${ok?'':` Hasil itu masih di atas ${LIM} menit, jadi volume ini perlu tambahan kapasitas lain.`}`;
+ $('mkey').replaceChildren(...[['Waktu di depo',f0(a.tat)+' mnt',f0(b.tat)+' mnt'],['Kapasitas per hari',MR.d[0].cap+' truk',MR.d[k].cap+' truk'],['Truk menunggu',f0(a.w)+' jam/hari',f0(b.w)+' jam/hari']].map(q=>{const d=el('div');d.append(el('span',q[0]),el('b',k?q[2]:q[1]),el('small',k?'Sekarang '+q[1]:'Kondisi sekarang'));return d}));
+ const mx=Math.max(...VOL.flatMap(n=>MR.d.map(d=>d[n].tat)));
+ $('mch').replaceChildren(...VOL.map(n=>{const c=el('div'),r=pickS(n);c.append(el('h3',n+' truk per hari'));SCN.forEach((s,i)=>{const x=MR.d[i][n],l=el('div',null,'mb'),t=el('div',null,'tr'),f=el('i',null,i===r?'':'dim');f.style.width=x.tat/mx*100+'%';const u=el('u');u.style.left=LIM/mx*100+'%';t.append(f,u);l.title=`${s[0]}, ${n} truk: ${f1(x.tat)} menit, ${f0(x.ok)}% selesai dalam ${TGT} menit, antrian terpanjang rata-rata ${f0(x.mq)} truk`;const h=el('div',null,'nm');h.append(el('span',s[0]),el('b',f0(x.tat)+' mnt'));l.append(h,t);c.append(l)});return c}));
+ $('mtb').replaceChildren(...SCN.map((s,i)=>{const x=MR.d[i][v],r=el('tr',null,i===k?'rec':'');r.append(el('th',s[0]),...[f0(x.tat)+' mnt',f0(x.ok)+'%',f0(x.mq)+' truk',f1(x.ot)+' jam',MR.d[i].cap+' truk'].map((q,j)=>{const d=el('td',q);d.dataset.l=['Waktu di depo',`Selesai ≤${TGT} mnt`,'Antrian terpanjang','Lewat jam tutup','Kapasitas'][j];return d}));return r}));
+ $('mtv').textContent=`Rincian pada ${v} truk per hari`;mcost();
+ const D=[['Direktur operasional',k===0?'Pertahankan susunan sekarang dan pantau volumenya.':k===2?'Setujui uji coba pembagian jadwal kedatangan di satu depo.':k===1?'Setujui uji coba tambahan satu tim yard di satu depo.':'Setujui uji coba tim yard tambahan bersama pembagian jadwal di satu depo.'],['Manajer depo','Sediakan data gate in dan gate out selama dua minggu untuk mengkalibrasi model.'],['Manajer keuangan','Isi angka biaya dan margin pada bagian nilai rupiah.']];
+ $('mdec').replaceChildren(...D.map(q=>{const l=el('li');l.append(el('b','HUMAN: '+q[0]),el('span',q[1]));return l}))}
+function mcost(){const c=M.c,num=k=>c[k]===''||c[k]==null?NaN:+c[k],miss=MF.filter(q=>!(num(q[0])>=0)).map(q=>q[1].replace(/ \(Rp\)/,'').toLowerCase()),v=M.v,z=MR.d[0],rp=x=>(x<-5e3?'−':'')+'Rp '+f0(Math.round(Math.abs(x)/1e4)*1e4),sv=d=>Math.max(0,Math.min(num('ex'),d.cap-v));
+ $('mmis').textContent=miss.length?'Belum diisi: '+miss.join(', ')+'.':'Manfaat = lembur yang berubah + margin truk tambahan yang tertampung. Jam tunggu truk tidak dirupiahkan karena dirasakan customer.';
+ $('mrp').replaceChildren(...[1,2,3].map(i=>{const d=MR.d[i],r=el('tr');let q=['–','–','–'];if(!miss.length){const h=num('hr'),co=(i!==2?num('tim')*h:0)+(i!==1?num('jad'):0),be=(z[v].ot-d[v].ot)*num('ot')*h+(sv(d)-sv(z))*num('tr')*h;q=[rp(co),rp(be),rp(be-co)]}r.append(el('th',SCN[i][0]),...q.map((x,j)=>{const t=el('td',x);t.dataset.l=['Biaya','Manfaat','Selisih'][j];return t}));return r}))}
+$('mvol').append(...VOL.map(n=>{const b=el('button',n+' truk');b.type='button';b.dataset.n=n;b.onclick=()=>{M.v=n;mui();msave()};return b}));
+$('mfm').append(...MF.map(([k,t])=>{const l=el('label',t),i=el('input');i.id='m-'+k;i.type='number';i.min=0;i.oninput=()=>{M.c[k]=i.value;mcost();msave()};l.append(i);return l}));
+function mboot(d){try{d=d||JSON.parse(localStorage.getItem(MK))}catch{}if(d&&d.c)M={v:VOL.includes(d.v)?d.v:100,c:d.c};for(const[k]of MF)$('m-'+k).value=M.c[k]??''}
 /* ---------- Tampilan Hari sibuk ---------- */
 const IDLE={res:'Menyiapkan pengingat jadwal truk berikutnya',gate:'Mencocokkan catatan gate in dan gate out',ins:'Memeriksa kelengkapan foto inspeksi',dok:'Memeriksa awal dokumen truk yang akan datang',yard:'Menyusun usulan shifting',eor:'Merapikan draf EOR',mut:'Menyiapkan daftar periksa QC',hse:'Menyusun jadwal inspeksi K3',mon:'Memantau peti kemas mendekati 30 hari'};
 let B={cfg:structuredClone(CFG0),s:null,run:false,adv:null,log:[],sp:5,base:null,done:false},view='case',acc=0;
@@ -470,13 +520,13 @@ $('bspd').append(...[[2,'Lambat'],[5,'Sedang'],[15,'Cepat']].map(([s,n])=>{const
 $('bai').onclick=async()=>{const o=$('bout');if(!sample){o.replaceChildren(el('p','Claude tidak tersedia di tampilan ini.','hint'));return}const s=B.s,x=stat(s),b=B.base,bt=$('bai');bt.disabled=true;o.replaceChildren(el('p','Claude sedang membaca kondisi antrian…','hint'));
  try{const{text}=await sample(`Anda adalah agent Monitoring di depo peti kemas kosong. Beri advice antrian kepada supervisor dalam bahasa Indonesia, teks biasa tanpa markdown, maksimal 150 kata: titik macet, penyebab yang terlihat dari angka, dua tindakan terurut, dan satu hal yang perlu dicek HUMAN. Jangan mengarang data; semua angka berasal dari simulasi, bukan kondisi nyata.\n\n${JSON.stringify({pukul:hm(s.t),selesai_hari:B.done,truk_total:s.tr.length,truk_selesai:x.n,rata_waktu_menit:+x.tat.toFixed(1),target_menit:TGT,stasiun:STN.map((q,k)=>({nama:q.n,petugas:q.hu,jumlah_petugas:s.cap[k],antre:s.q[k].length,dilayani:s.a[k].length,total_tunggu_menit:Math.round(s.sw[k]),utilisasi_persen:s.t?Math.round(s.bz[k]/s.cap[k]/s.t*100):0,menit_impor:q.imp||0,menit_ekspor:q.eks||0})),cadangan:s.rsv,keputusan_human:s.dec,tanpa_advice:{rata:+b.tat.toFixed(1),antrian_terpanjang:b.mq,di:STN[b.mqs].n}})}`,{cache:false,onText:({text})=>{o.replaceChildren(el('p',text))}});o.replaceChildren(...text.split(/\n+/).filter(Boolean).map(q=>el('p',q)))}
  catch(e){o.replaceChildren(el('p',ERR[e&&e.code]||'Terjadi gangguan saat menghubungi Claude. Coba lagi.','hint'))}finally{bt.disabled=false}};
-function show(v){view=v;document.body.classList.toggle('busy',v==='busy');if(v!=='busy')B.run=false;for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===v);bui()}
+function show(v){view=v;document.body.classList.toggle('busy',v==='busy');document.body.classList.toggle('mgmt',v==='mgmt');if(v!=='busy')B.run=false;for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===v);bui();if(v==='mgmt')mcalc()}
 for(const b of $('views').children)b.onclick=()=>{show(b.dataset.v);try{localStorage.setItem(BK+'tampilan',view)}catch{}};
 function bboot(d){try{d=d||JSON.parse(localStorage.getItem(BK))}catch{}if(d&&d.s&&d.cfg)B={...B,...d,run:false};else reset();let v='case';try{v=localStorage.getItem(BK+'tampilan')||v}catch{}show(v)}
 
 function boot(d){if(!d||!d.S)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(d&&d.S&&FL[d.S.f]){S={...fresh(d.S.f,C0),...d.S};mode=d.mode||mode;ins=d.ins||{};if(S.ph==='ai')S.ph='pause'}selS=list()[S.i]||list()[0];selA=ST[selS].ag;if(d&&d.an)$('an').value=d.an;place(1);ui();prof();bboot(d&&d.B);requestAnimationFrame(frame)}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,mode,ins,an:$('an').value,B:{...B,run:false}}));if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+ if(d&&d.S&&FL[d.S.f]){S={...fresh(d.S.f,C0),...d.S};mode=d.mode||mode;ins=d.ins||{};if(S.ph==='ai')S.ph='pause'}selS=list()[S.i]||list()[0];selA=ST[selS].ag;if(d&&d.an)$('an').value=d.an;place(1);ui();prof();mboot(d&&d.M);bboot(d&&d.B);requestAnimationFrame(frame)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,mode,ins,an:$('an').value,M,B:{...B,run:false}}));if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 (async()=>{try{sample=window.claude?.use?await claude.use('sample'):null}catch{}ready=true;if(sample){$('modes').hidden=false;$('bai').hidden=false}else{mode='sim';ui();prof()}})();
 }
 </script></body></html>

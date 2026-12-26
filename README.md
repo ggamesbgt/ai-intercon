@@ -21,6 +21,10 @@ Simulasi antrian harian, bawaan 100 truk bernomor `T001` sampai `T100`, melewati
 - Jumlah truk, porsi impor, pola kedatangan, dan jumlah petugas dapat diubah.
 - Semua durasi, jumlah petugas, dan nopol adalah data contoh.
 
+## Ringkasan manajemen
+
+Membandingkan empat skenario pada 100, 150, dan 200 truk per hari: kondisi sekarang, tambah satu tim yard, atur jadwal, dan keduanya. Kolom biaya kosong dan diisi pengguna; isiannya hanya tersimpan di browser masing-masing.
+
 ## Mode
 
 - **Simulasi:** keluaran agent berasal dari aturan di dalam halaman. Mode ini yang berjalan di GitHub Pages.
