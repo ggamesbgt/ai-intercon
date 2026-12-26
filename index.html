@@ -2,6 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <title>Kantor agent AI depo</title>
 <meta name="claude:search" content="Kantor virtual pixel art isometrik sebuah depo peti kemas kosong dengan tiga tampilan. Satu kasus menjalankan alur impor, ekspor, atau reposition dengan sembilan agent AI (robot) dan keputusan HUMAN. Hari sibuk menyimulasikan antrian sekitar 100 truk per hari, menunjukkan titik macet, dan memberi advice yang diputuskan HUMAN. Ringkasan manajemen membandingkan skenario investasi. Queue simulator, container depot, multi-agent pixel office.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff8a1f' d='M1 4h14v9H1z'/%3E%3Cpath fill='%2316202b' d='M4 6h1v5H4zM7 6h1v5H7zM10 6h1v5h-1z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
@@ -9,7 +10,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Pixelify Sans","Courier New",monospace;font-weight:700;line-height:1.1;margin:0}h2{font-size:26px;margin-bottom:12px}h3{font-size:20px}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em;line-height:1.1;margin:0}h1{font-family:"Pixelify Sans","Courier New",monospace;letter-spacing:0}h2{font-size:24px;margin-bottom:12px}h3{font-size:18px}
 .band{padding:20px max(4vw,16px)}.in{max-width:1240px;margin:auto}
 button,input,select,textarea{font:inherit;color:inherit}
 button{min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:4px;background:transparent;font-weight:600;cursor:pointer}
@@ -34,7 +35,7 @@ input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:2px sol
 .tag{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:13px;line-height:1.25;font-weight:600;padding:2px 7px;min-height:0;border:2px solid #16202b;border-radius:3px;background:#fff;color:#16202b;z-index:1}
 .tag.hu{background:var(--hu)}.tag.on{background:var(--ai);color:#fff;z-index:4}.tag.hu.on{background:#16202b;color:#ffb067;z-index:5;animation:hop .6s infinite alternate}
 .tag i{display:block;font-style:normal;font-weight:500;max-width:210px;white-space:normal}
-.zone{text-shadow:0 1px 0 #b5e397;position:absolute;transform:translate(-50%,-50%);font:700 17px "Pixelify Sans",monospace;color:#16202b;white-space:nowrap;pointer-events:none}
+.zone{text-shadow:0 1px 0 #b5e397;position:absolute;transform:translate(-50%,-50%);font:700 15px Inter,sans-serif;color:#16202b;white-space:nowrap;pointer-events:none}
 @keyframes hop{to{margin-top:-5px}}
 </style>
 <section class="world">
@@ -106,7 +107,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}fo
 body.busy .vc{display:none!important}body:not(.busy) .vb{display:none!important}
 #bstage{position:relative;min-width:940px;max-width:1380px;margin:auto}#bnum{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#blist th{font-weight:700}#blist td{font-variant-numeric:tabular-nums}#bcv{display:block;width:100%;height:auto;image-rendering:pixelated}
 #bstage .tag{animation:none;font-size:13px}#bstage .st i{white-space:nowrap}#bstage .tag.st.on{background:#c1121f;color:#fff}
-.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:#16202b;color:#fff;padding:0 max(4vw,16px) 14px}.ctl output{font:700 30px "Pixelify Sans",monospace;min-width:3.2em}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:#16202b;color:#fff;padding:0 max(4vw,16px) 14px}.ctl output{font:700 28px Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em}
 #bgo{background:var(--hu);border-color:var(--hu);color:#16202b;min-width:130px}
 #bask .in{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}#bab button{text-align:left;flex:1 1 220px}#bab small{display:block;font-weight:500}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,4vw,56px)}
@@ -135,14 +136,14 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 12px
 <style>
 body.mgmt .vc,body:not(.mgmt) .vm{display:none!important}
 .mh{background:#16202b;color:#fff;padding-top:28px;padding-bottom:36px}.mh h2{font-size:clamp(32px,4.6vw,50px);max-width:30ch;margin:18px 0 12px}.mh p{font-size:18px;max-width:62ch;margin:0}
-#mkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}#mkey div{border-top:4px solid var(--hu);padding-top:10px}#mkey span,#mkey small{display:block;font-size:15px;color:#cfd8df}#mkey b{display:block;font:700 clamp(28px,4vw,44px)/1.15 "Pixelify Sans","Courier New",monospace}
+#mkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}#mkey div{border-top:4px solid var(--hu);padding-top:10px}#mkey span,#mkey small{display:block;font-size:15px;color:#cfd8df}#mkey b{display:block;font:700 clamp(28px,4vw,44px)/1.15 Inter,sans-serif}
 #mch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,44px)}#mch h3{margin-bottom:10px}
 .mb{padding:5px 0}.nm{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.35}.nm b{white-space:nowrap}.tr{position:relative;height:16px;margin-top:3px}.tr i{display:block;height:100%;min-width:3px;background:#2a78d6;border-radius:0 4px 4px 0}.tr i.dim{background:light-dark(#9db3c8,#51677c)}.tr u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
 .mt td{font-variant-numeric:tabular-nums}.mt .rec th,.mt .rec td{font-weight:700;background:color-mix(in srgb,#2a78d6 14%,var(--bg))}.mt th:first-child{padding-left:8px}
 #mfm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-items:end}#mfm label{font-size:15px;font-weight:500;display:block}
 #mdec{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}#mdec li{border-top:4px solid #16202b;padding-top:10px}#mdec b{display:block;margin-bottom:4px}.md{background:var(--hu);color:#16202b}
 .tk{margin:10px 0 0;font-size:15px;font-weight:500}#mread{background:var(--sub);padding:16px 18px;border-radius:6px}#mread ol{margin:0;padding-left:20px;font-size:15px}#mread li{margin-bottom:5px}
-#mstep{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px}#mstep li{background:var(--sub);padding:14px 16px}#mstep li.at{background:var(--ai);color:#fff}#mstep b{display:block;font:700 22px "Pixelify Sans","Courier New",monospace}#mstep strong{display:block;margin:4px 0}#mstep span{font-size:15px}
+#mstep{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px}#mstep li{background:var(--sub);padding:14px 16px}#mstep li.at{background:var(--ai);color:#fff}#mstep b{display:block;font:700 20px/1.25 Inter,sans-serif}#mstep strong{display:block;margin:4px 0}#mstep span{font-size:15px}
 #mwhy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,44px)}#mwhy p{margin:6px 0 0}
 @media(max-width:760px){#mch,#mdec,#mwhy{grid-template-columns:minmax(0,1fr)}#mkey{gap:12px}}
 @media(max-width:600px){.mt thead{display:none}.mt tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.mt th,.mt td{display:flex;justify-content:space-between;border:0;padding:3px 8px;text-align:right}.mt th{font-weight:700}.mt td::before{content:attr(data-l);color:var(--soft);font-weight:400}#mkey{grid-template-columns:minmax(0,1fr)}#mfm{grid-template-columns:minmax(0,1fr)}}
@@ -504,7 +505,7 @@ function bdraw(dt){const s=B.s;g=bx;g.drawImage(bb,0,0);const o=[],G=bgoal(s);
  const sp=B.adv?[3.6,19.4]:[4.2,23.6];o.push({k:sp[0]+sp[1],d:()=>{const[a,c]=P(...sp);man(a,c,HU.spv,T,0,!!B.adv)}});
  o.sort((a,b)=>a.k-b.k).forEach(q=>q.d());
  const wk=s.q.map(q=>q.length),mx=Math.max(...wk);
- for(let k=0;k<6;k++){lab(BT[k],X0(k)+2,0,3.2,STN[k].n,`${wk[k]} antre, ${s.a[k].length}/${s.cap[k]} sibuk`,mx>2&&wk[k]===mx);lab(BH[k],X0(k)+2.9,1.1,2.8,s.cap[k]>1?`HUMAN ×${s.cap[k]}`:'HUMAN')}
+ for(let k=0;k<6;k++){lab(BT[k],X0(k)+2,0,5.8,STN[k].n,`${wk[k]} antre, ${s.a[k].length}/${s.cap[k]} sibuk`,mx>2&&wk[k]===mx);lab(BH[k],X0(k)+2.9,1.1,2.7,s.cap[k]>1?`HUMAN ×${s.cap[k]}`:'HUMAN')}
  for(const[i,y]of cr)lab(BR[i],1.6,y,2.9,AG[i].n,'',i==='mon'&&B.adv);lab(BS,sp[0],sp[1],2.8,'HUMAN',B.adv?'Spv operasional':'',!!B.adv);nums();g=g0}
 const BT=[],BH=[],BR={},mkt=c=>{const e=el('div',null,'tag '+c);$('bstage').append(e);return e};for(let k=0;k<6;k++){BT.push(mkt('st'));BH.push(mkt('hu'))}for(const[i]of cr)BR[i]=mkt('');const BS=mkt('hu');
 function lab(e,x,y,z,t,sub,on){const[a,b]=P(x,y,z),k=t+sub+!!on+a;if(e._k===k)return;e._k=k;e.style.left=a/W*100+'%';e.style.top=b/H*100+'%';e.replaceChildren(t);if(sub)e.append(el('i',sub));e.classList.toggle('on',!!on)}
