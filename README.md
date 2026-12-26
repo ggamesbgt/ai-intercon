@@ -12,6 +12,15 @@ Buka `index.html` di browser. Tidak perlu instalasi atau server. Font dimuat dar
 - **Ekspor:** reservasi, gate in, dokumen, K3, muat, gate out, monitoring
 - **Reposition:** persiapan, gate in, dokumen, K3, muat, gate out, monitoring
 
+## Hari sibuk
+
+Simulasi antrian harian, bawaan 100 truk bernomor `T001` sampai `T100`, melewati gate in, inspeksi, pencucian, dokumen, bongkar/muat, dan gate out.
+
+- Agent Monitoring mencari titik macet, menguji pilihan dengan simulasi ke depan, lalu meminta keputusan **HUMAN**.
+- Hasil dibandingkan dengan hari yang sama tanpa advice.
+- Jumlah truk, porsi impor, pola kedatangan, dan jumlah petugas dapat diubah.
+- Semua durasi, jumlah petugas, dan nopol adalah data contoh.
+
 ## Mode
 
 - **Simulasi:** keluaran agent berasal dari aturan di dalam halaman. Mode ini yang berjalan di GitHub Pages.
